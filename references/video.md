@@ -1,17 +1,17 @@
 # Video Production Routing
 
-Exhaust a row's fallbacks before the generic overflow, and require matching media capabilities at each step.
+`Route` is a `route.mjs` call, as in `SKILL.md`. Exhaust its list before the generic overflow.
 
-| Task | Trigger | Primary | Fallback 1 | Fallback 2 / Free | Coord Skills | Child Skills (inject `SKILL.md` path) |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `TASK-VIDEO-SCRIPT` | Hook, script, beats and dialogue | `claudeAgent/claude-opus-5-6` (`high`) | `antigravity/gemini-4-neon` (`high`) | `codex/gpt-6.3-astra` (`high`) | Supply audience, runtime and sources | `research` for factual claims |
-| `TASK-VIDEO-ART` | Storyboard, character sheets, composition and covers | `antigravity/gemini-4-neon` (`high`) | `claudeAgent/claude-opus-5-6` (`high`) | `codex/gpt-6.3-astra` (`high`) | Supply approved references | `papercraft` for paper scenes |
-| `TASK-VIDEO-MOTION` | New or redesigned scene code, camera, transitions and variant previews | `claudeAgent/claude-opus-5-6` (`high`) | `codex/gpt-6.3-astra` (`high`) | `antigravity/gemini-4-neon` (`high`) | Pin approved assets and shot timings | `papercraft` for paper scenes, `verification-before-completion` |
-| `TASK-VIDEO-AUDIO` | Voice direction, music, effects, mix and caption design | `codex/gpt-6.3-astra` (`high`) | `antigravity/gemini-4-neon` (`high`) | `claudeAgent/claude-opus-5-6` (`high`) | Supply approved script and voice choices | Matching audio skill when used, `verification-before-completion` |
-| `TASK-VIDEO-TWEAK` | Exact-value edit to an approved cut: frame offsets, caption timings, set volumes, named parameters | `opencode-go/deepseek-v4.1-flash` (`high`) | `antigravity/gemini-helium` (`high`) | Motion: `claudeAgent/claude-opus-5-6` (`high`); audio/captions: `codex/gpt-6.3-astra` (`high`) | Supply file, current value and target value | `papercraft` for paper scenes, `verification-before-completion` |
-| `TASK-VIDEO-CHECK` | Manifest, ffprobe data, cue arithmetic and export inventory | `opencode-go/deepseek-v4.1-flash` (`high`) | `antigravity/gemini-helium` (`low`) | `codex/gpt-6.1-terra` (`high`) | Supply expected specs and measured data | `verification-before-completion` |
-| `TASK-VIDEO-QA` | Independent playback review of a cut or reframe | `antigravity/gemini-4-neon` (`high`) | `codex/gpt-6.3-astra` (`high`) | `antigravity/gemini-helium` (`high`) | Provide the cut and approved baseline | Video understanding when available, `verification-before-completion` |
-| `TASK-VIDEO-PACKAGE` | Export variants, title, description, tags and release checklist | `opencode-go/deepseek-v4.1-flash` (`high`) | `codex/gpt-6.1-terra` (`high`) | `claudeAgent/claude-opus-5-6` (`high`) | Specify platforms and approved cut | `verification-before-completion` |
+| Task | Trigger | Route | Coord Skills | Child Skills (inject `SKILL.md` path) |
+| :--- | :--- | :--- | :--- | :--- |
+| `TASK-VIDEO-SCRIPT` | Hook, script, beats and dialogue | `complex` | Supply audience, runtime and sources | `research` for factual claims |
+| `TASK-VIDEO-ART` | Storyboard, character sheets, composition and covers | `complex --needs image` | Supply approved references | `papercraft` for paper scenes |
+| `TASK-VIDEO-MOTION` | New or redesigned scene code, camera, transitions and variant previews | `complex --needs image` | Pin approved assets and shot timings | `papercraft` for paper scenes, `verification-before-completion` |
+| `TASK-VIDEO-AUDIO` | Voice direction, music, effects, mix and caption design | `complex --needs audio` | Supply approved script and voice choices | Matching audio skill when used, `verification-before-completion` |
+| `TASK-VIDEO-TWEAK` | Exact-value edit to an approved cut: frame offsets, caption timings, set volumes, named parameters | `simple` | Supply file, current value and target value | `papercraft` for paper scenes, `verification-before-completion` |
+| `TASK-VIDEO-CHECK` | Manifest, ffprobe data, cue arithmetic and export inventory | `simple` | Supply expected specs and measured data | `verification-before-completion` |
+| `TASK-VIDEO-QA` | Independent playback review of a cut or reframe | `complex --needs video` | Provide the cut and approved baseline | Video understanding when available, `verification-before-completion` |
+| `TASK-VIDEO-PACKAGE` | Export variants, title, description, tags and release checklist | `simple` | Specify platforms and approved cut | `verification-before-completion` |
 
 ## Rules
 

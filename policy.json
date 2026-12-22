@@ -1,0 +1,25 @@
+{
+  "indexVersion": 5,
+  "maxEffort": "xhigh",
+  "roles": {
+    "scout": { "floor": 33, "for": "scans, logs, external docs, routine Markdown" },
+    "simple": { "floor": 36, "for": "bounded or mechanical edits, unit tests, exact-value tweaks" },
+    "implement": { "floor": 48, "for": "small features and edits that need some judgment" },
+    "complex": { "floor": 56, "for": "architecture, root causes, multi-file work, review, creative direction" },
+    "hardest": { "floor": 56, "pick": "score", "for": "TASK-DEEP, or complex already failed" }
+  },
+  "lanes": [
+    { "provider": "claudeAgent", "families": ["claude-opus", "claude-sonnet", "claude-haiku"] },
+    { "provider": "codex", "families": ["gpt-astra", "gpt-sol", "gpt-terra"] },
+    { "provider": "antigravity", "models": "^gemini-", "windows": "^gemini", "families": ["gemini-neon", "gemini-helium", "gemini-carbon"] },
+    {
+      "provider": "opencode",
+      "models": "^opencode-go/(?!.*-free$)",
+      "families": ["deepseek-flash"],
+      "costFactor": 0.17,
+      "why": "OpenCode Go: 10 USD a month cover 60 USD of DeepSeek at list price"
+    },
+    { "provider": "opencode", "models": "^opencode(-go)?/.*-free$", "families": ["deepseek-flash", "muse-ember", "subq-savant"], "costFactor": 0 }
+  ],
+  "lastResort": "opencode ccad/qwen4-35b (non-commercial work only), then opencode/iceman-free"
+}
