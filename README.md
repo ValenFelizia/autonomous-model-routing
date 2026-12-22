@@ -31,3 +31,7 @@ If your agent reads skills from another folder, clone or link it there (Claude C
 
 - `SKILL.md`: rules, task table, fallbacks and worker brief.
 - `references/video.md`: the video production rows, read only for video tasks.
+
+## License
+
+[MIT](LICENSE)
